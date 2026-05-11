@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Studio Verderosa — Brand Identity & Design</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  :root {
+    --bg: #fff;
+    --fg: #0a0a0a;
+    --muted: #737373;
+    --border: #e5e5e5;
+    --work-gap: 0.75rem;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter Tight', sans-serif;
+    background: var(--bg);
+    color: var(--fg);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.375rem 2.5rem;
+    background: rgba(0,0,0,0.82);
+    backdrop-filter: blur(12px);
+    transition: background 0.35s, border-color 0.35s, backdrop-filter 0.35s;
+  }
+  nav.nav--light {
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+  }
+  nav.nav--light .nav-logo-dark { opacity: 0; }
+  nav.nav--light .nav-logo-light { opacity: 1; }
+  nav.nav--light .nav-links a { color: var(--muted); }
+  nav.nav--light .nav-links a:hover { color: var(--fg); }
+
+  .nav-logo {
+    position: relative;
+    display: block;
+    transition: opacity 0.2s;
+  }
+  .nav-logo:hover { opacity: 0.7; }
+  .nav-logo-dark {
+    display: block;
+    height: 30px;
+    width: auto;
+    filter: invert(1);
+    mix-blend-mode: screen;
+    transition: opacity 0.35s;
+  }
+  .nav-logo-light {
+    position: absolute;
+    top: 0; left: 0;
+    height: 30px;
+    width: 100%;
+    display: block;
+    transition: opacity 0.35s;
+    opacity: 0;
+  }
+
+  .nav-links {
+    display: flex;
+    list-style: none;
+    gap: 2.25rem;
+  }
+  .nav-links a {
+    font-size: 0.8rem;
+    font-weight: 400;
+    color: rgba(255,255,255,0.65);
+    text-decoration: none;
+    letter-spacing: -0.01em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: #fff; }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    height: 100svh;
+    min-height: 620px;
+    display: flex;
+    align-items: flex-end;
+    padding: 0 2.5rem 3.5rem;
+    overflow: hidden;
+    background-color: #0c0c0a;
+  }
+
+  /* Crossfading background slides */
+  .hero-slide {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    transition: opacity 1.4s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 0;
+  }
+
+  /* Atmospheric gradient overlaid on slides */
+  .hero-atmos {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse 70% 60% at 72% 28%, rgba(12,10,8,0.82) 0%, transparent 65%),
+      radial-gradient(ellipse 50% 50% at 15% 75%, rgba(8,12,22,0.6) 0%, transparent 55%),
+      radial-gradient(ellipse 80% 80% at 50% 50%, rgba(0,0,0,0.45) 0%, transparent 100%);
+  }
+
+  /* Bottom vignette for text legibility */
+  .hero-vignette {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background: linear-gradient(
+      to top,
+      rgba(0,0,0,0.78) 0%,
+      rgba(0,0,0,0.22) 38%,
+      transparent 62%
+    );
+  }
+
+  /* SVG grain overlay */
+  .hero-grain {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 200px 200px;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 10;
+    max-width: 1100px;
+    width: 100%;
+  }
+
+  .hero-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    margin-bottom: 1.75rem;
+  }
+  .hero-eyebrow span {
+    font-size: 0.75rem;
+    font-weight: 400;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .hero-eyebrow-dot {
+    width: 4px; height: 4px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.25);
+    flex-shrink: 0;
+  }
+
+  h1.hero-title {
+    font-family: 'Instrument Serif', serif;
+    font-size: clamp(3.25rem, 7.5vw, 7rem);
+    line-height: 0.95;
+    color: #fff;
+    letter-spacing: -0.03em;
+    margin-bottom: 2.25rem;
+  }
+
+  h1.hero-title em {
+    font-style: italic;
+    display: block;
+    transition: opacity 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                transform 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  h1.hero-title em.word-exit {
+    opacity: 0;
+    transform: translateY(-0.12em);
+  }
+  h1.hero-title em.word-enter {
+    opacity: 0;
+    transform: translateY(0.12em);
+    transition: none;
+  }
+
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.625rem 1.125rem;
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 100px;
+    color: rgba(255,255,255,0.8);
+    font-size: 0.8rem;
+    font-weight: 400;
+    text-decoration: none;
+    letter-spacing: -0.01em;
+    background: rgba(255,255,255,0.04);
+    backdrop-filter: blur(8px);
+    transition: border-color 0.2s, background 0.2s, color 0.2s;
+  }
+  .hero-cta:hover {
+    border-color: rgba(255,255,255,0.45);
+    background: rgba(255,255,255,0.09);
+    color: #fff;
+  }
+
+  /* ── SELECTED WORK ── */
+  .section-work {
+    padding: 5rem 2.5rem 4rem;
+    background: #fff;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 2.25rem;
+  }
+  .section-label {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--fg);
+    letter-spacing: -0.01em;
+  }
+  .section-count {
+    font-size: 0.75rem;
+    font-weight: 400;
+    color: var(--muted);
+    letter-spacing: -0.01em;
+  }
+  .section-view-all {
+    font-size: 0.775rem;
+    font-weight: 400;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: -0.01em;
+    transition: color 0.2s;
+  }
+  .section-view-all:hover { color: var(--fg); }
+
+  /* Both column gap and row gap use the same variable */
+  .work-grid {
+    display: flex;
+    gap: var(--work-gap);
+    align-items: flex-start;
+  }
+  .work-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--work-gap);
+  }
+  .work-col--stagger {
+    margin-top: calc(100% / 6);
+  }
+
+  .work-item {
+    cursor: pointer;
+    display: block;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .work-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 0.375rem;
+    aspect-ratio: 4 / 3;
+    background: #f0ede8;
+  }
+  .work-card img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  .work-item:hover .work-card img { transform: scale(1.04); }
+
+  /* Hover overlay — flat gray with info layout */
+  .work-hover {
+    position: absolute;
+    inset: 0;
+    background: rgba(108, 108, 105, 0.9);
+    opacity: 0;
+    transition: opacity 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    display: flex;
+    flex-direction: column;
+    padding: 1rem 1.125rem;
+  }
+  .work-item:hover .work-hover { opacity: 1; }
+
+  .work-hover-title {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #fff;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+  .work-hover-desc {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    font-size: 0.775rem;
+    font-weight: 300;
+    color: rgba(255,255,255,0.75);
+    letter-spacing: -0.01em;
+    line-height: 1.5;
+    padding: 0.5rem 0;
+    max-width: 90%;
+  }
+  .work-hover-tags {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.375rem;
+    flex-wrap: wrap;
+  }
+  .work-hover-tag {
+    font-size: 0.7rem;
+    font-weight: 400;
+    color: rgba(255,255,255,0.6);
+    letter-spacing: -0.005em;
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 100px;
+    padding: 0.2rem 0.55rem;
+  }
+
+  .work-caption {
+    padding: 0.6rem 0 0;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+  }
+  .work-card-title {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--fg);
+    letter-spacing: -0.01em;
+  }
+  .work-card-tag {
+    font-size: 0.725rem;
+    color: var(--muted);
+    letter-spacing: -0.005em;
+  }
+
+  /* Work nav arrows */
+  .work-nav {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 2rem;
+  }
+  .work-nav button {
+    width: 32px; height: 32px;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .work-nav button:hover { border-color: var(--fg); color: var(--fg); }
+
+  /* ── CLIENTS MARQUEE ── */
+  .section-clients {
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 1.375rem 0;
+    overflow: hidden;
+    background: #fff;
+  }
+  .marquee-wrap { display: flex; overflow: hidden; }
+  .marquee-track {
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+    animation: marquee 36s linear infinite;
+    will-change: transform;
+  }
+  .marquee-track:hover { animation-play-state: paused; }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+  .client-name {
+    font-size: 0.775rem;
+    font-weight: 400;
+    color: var(--muted);
+    letter-spacing: -0.01em;
+    padding: 0 2.25rem;
+    position: relative;
+  }
+  .client-name::after {
+    content: '';
+    position: absolute;
+    right: 0; top: 50%;
+    transform: translateY(-50%);
+    width: 3px; height: 3px;
+    border-radius: 50%;
+    background: var(--border);
+  }
+
+  /* ── SERVICES / DISCIPLINES ── */
+  .section-services {
+    padding: 7rem 2.5rem 8rem;
+    text-align: center;
+    background: #fff;
+  }
+  .service-link {
+    display: block;
+    font-family: 'Instrument Serif', serif;
+    font-size: clamp(2.25rem, 5.5vw, 5rem);
+    line-height: 1.08;
+    color: var(--fg);
+    letter-spacing: -0.025em;
+    text-decoration: none;
+    padding: 0.35rem 0;
+    transition: font-style 0.15s;
+  }
+  .service-link:hover { font-style: italic; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #0a0a0a;
+    color: #fff;
+    padding: 4.5rem 2.5rem 2.5rem;
+  }
+  .footer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 4rem;
+    padding-bottom: 4rem;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+  }
+  .footer-logo img {
+    height: 52px;
+    filter: invert(1);
+    opacity: 0.75;
+    display: block;
+  }
+  .footer-cols { display: flex; gap: 4rem; }
+  .footer-col h4 {
+    font-size: 0.7rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: rgba(255,255,255,0.3);
+    margin-bottom: 1rem;
+  }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+  .footer-col a {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.55);
+    text-decoration: none;
+    letter-spacing: -0.01em;
+    transition: color 0.2s;
+  }
+  .footer-col a:hover { color: #fff; }
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 1.75rem;
+  }
+  .footer-bottom p {
+    font-size: 0.725rem;
+    color: rgba(255,255,255,0.22);
+    letter-spacing: -0.005em;
+  }
+</style>
+</head>
+<body>
+
+<!-- ── NAVIGATION ── -->
+<nav>
+  <a href="/" class="nav-logo">
+    <img class="nav-logo-dark" src="brand_assets/logo.png" alt="Studio Verderosa">
+    <img class="nav-logo-light" src="brand_assets/logo.png" alt="" aria-hidden="true">
+  </a>
+  <ul class="nav-links">
+    <li><a href="#work">Work</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-slide" id="heroSlideA"></div>
+  <div class="hero-slide" id="heroSlideB"></div>
+  <div class="hero-atmos"></div>
+  <div class="hero-vignette"></div>
+  <div class="hero-grain"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <span>Industrial design & research</span>
+      <div class="hero-eyebrow-dot"></div>
+      <span>London, UK</span>
+    </div>
+    <h1 class="hero-title">
+      Designing
+      <em id="hero-word">Materials</em>
+    </h1>
+    <a href="#work" class="hero-cta">
+      View selected work
+      <svg width="11" height="11" viewBox="0 0 11 11" fill="none" aria-hidden="true">
+        <path d="M2 9L9 2M9 2H3.5M9 2V7.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </a>
+  </div>
+</section>
+
+<!-- ── SELECTED WORK ── -->
+<section class="section-work" id="work">
+  <div class="section-header">
+    <span class="section-label">Selected Work</span>
+    <a href="work.html" class="section-view-all">View all →</a>
+  </div>
+  <div class="work-grid">
+
+    <!-- Column 1 -->
+    <div class="work-col">
+      <a href="project.html?id=mycelium" class="work-item">
+        <div class="work-card">
+          <img src="projects/Mycelium/1_hero.avif" alt="Mycelium">
+          <div class="work-hover">
+            <p class="work-hover-title">Mycelium</p>
+            <p class="work-hover-desc">Bio-grown insulation and panel system, developed to industrial pilot scale over four years at Biohm.</p>
+            <div class="work-hover-tags">
+              <span class="work-hover-tag">Materials</span>
+              <span class="work-hover-tag">Experiments</span>
+            </div>
+          </div>
+        </div>
+      </a>
+      <a href="project.html?id=en" class="work-item">
+        <div class="work-card">
+          <img src="projects/En%20(Earthen%20Structures)/1_HERO.png" alt="En">
+          <div class="work-hover">
+            <p class="work-hover-title">En</p>
+            <p class="work-hover-desc">Small earthen shelters for one to three people, 3D-printed from lime and waste construction soil.</p>
+            <div class="work-hover-tags">
+              <span class="work-hover-tag">Spaces</span>
+              <span class="work-hover-tag">Materials</span>
+            </div>
+          </div>
+        </div>
+      </a>
+    </div>
+
+    <!-- Column 2 — staggered down by half a card width -->
+    <div class="work-col work-col--stagger">
+      <a href="project.html?id=biocomposite-materials" class="work-item">
+        <div class="work-card">
+          <img src="projects/Biocomposite%20Materials/_MG_5163.jpeg" alt="Biocomposite Materials">
+          <div class="work-hover">
+            <p class="work-hover-title">Biocomposite Materials</p>
+            <p class="work-hover-desc">Bio-based composite panels from agricultural by-products, scaled to 6m² per day production.</p>
+            <div class="work-hover-tags">
+              <span class="work-hover-tag">Materials</span>
+              <span class="work-hover-tag">Systems</span>
+            </div>
+          </div>
+        </div>
+      </a>
+      <a href="project.html?id=gcode-exploration" class="work-item">
+        <div class="work-card">
+          <img src="projects/Gcode%20Exploration/1_hero.jpg" alt="Gcode Exploration">
+          <div class="work-hover">
+            <p class="work-hover-title">Gcode Exploration</p>
+            <p class="work-hover-desc">Custom G-code toolpaths unlocking geometries and surface logic beyond standard slicing software.</p>
+            <div class="work-hover-tags">
+              <span class="work-hover-tag">Experiments</span>
+              <span class="work-hover-tag">Systems</span>
+            </div>
+          </div>
+        </div>
+      </a>
+    </div>
+
+    <!-- Column 3 -->
+    <div class="work-col">
+      <a href="project.html?id=lighting" class="work-item">
+        <div class="work-card">
+          <img src="projects/Lighting/PXL_20251128_001943769.jpg" alt="Lighting">
+          <div class="work-hover">
+            <p class="work-hover-title">Lighting</p>
+            <p class="work-hover-desc">Handmade luminaires studying material diffusion and the transformation of light through form.</p>
+            <div class="work-hover-tags">
+              <span class="work-hover-tag">Products</span>
+              <span class="work-hover-tag">Materials</span>
+            </div>
+          </div>
+        </div>
+      </a>
+      <a href="project.html?id=rd-production-systems" class="work-item">
+        <div class="work-card">
+          <img src="projects/R%26D%20Production%20Systems/20210409_171746.jpg" alt="R&D Production Systems">
+          <div class="work-hover">
+            <p class="work-hover-title">R&amp;D Production Systems</p>
+            <p class="work-hover-desc">Custom machinery bridging lab and production scale through high-throughput physical iteration.</p>
+            <div class="work-hover-tags">
+              <span class="work-hover-tag">Systems</span>
+              <span class="work-hover-tag">Products</span>
+            </div>
+          </div>
+        </div>
+      </a>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ── CLIENTS MARQUEE ── -->
+<section class="section-clients" aria-label="Selected clients">
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <span class="client-name">Anthropodome</span>
+      <span class="client-name">Bike Hanger</span>
+      <span class="client-name">Biocomposite Materials</span>
+      <span class="client-name">Ceramics</span>
+      <span class="client-name">Climbing Walls</span>
+      <span class="client-name">DeN</span>
+      <span class="client-name">En</span>
+      <span class="client-name">Gcode Exploration</span>
+      <span class="client-name">Illustrations</span>
+      <span class="client-name">Lighting</span>
+      <span class="client-name">Mycelium</span>
+      <span class="client-name">R&amp;D Production Systems</span>
+      <span class="client-name">Spaces</span>
+      <span class="client-name">Toci</span>
+      <span class="client-name">Anthropodome</span>
+      <span class="client-name">Bike Hanger</span>
+      <span class="client-name">Biocomposite Materials</span>
+      <span class="client-name">Ceramics</span>
+      <span class="client-name">Climbing Walls</span>
+      <span class="client-name">DeN</span>
+      <span class="client-name">En</span>
+      <span class="client-name">Gcode Exploration</span>
+      <span class="client-name">Illustrations</span>
+      <span class="client-name">Lighting</span>
+      <span class="client-name">Mycelium</span>
+      <span class="client-name">R&amp;D Production Systems</span>
+      <span class="client-name">Spaces</span>
+      <span class="client-name">Toci</span>
+    </div>
+  </div>
+</section>
+
+<!-- ── DISCIPLINES ── -->
+<section class="section-services" id="services">
+  <a href="work.html?tag=Materials" class="service-link">Materials</a>
+  <a href="work.html?tag=Systems" class="service-link">Systems</a>
+  <a href="work.html?tag=Spaces" class="service-link">Spaces</a>
+  <a href="work.html?tag=Products" class="service-link">Products</a>
+  <a href="work.html?tag=Visuals" class="service-link">Visuals</a>
+  <a href="work.html?tag=Experiments" class="service-link">Experiments</a>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer id="contact">
+  <div class="footer-top">
+    <div>
+      <div class="footer-logo">
+        <img src="brand_assets/logo.png" alt="Studio Verderosa">
+      </div>
+    </div>
+    <div class="footer-cols">
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:hello@studioverderosa.com">hello@studioverderosa.com</a></li>
+          <li><a href="#contact">New project inquiry</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Social</h4>
+        <ul>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">LinkedIn</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Studio Verderosa. All rights reserved.</p>
+    <p>London, UK</p>
+  </div>
+</footer>
+
+<script>
+  // ── Nav scroll observer ──
+  const nav  = document.querySelector('nav');
+  const hero = document.querySelector('.hero');
+  new IntersectionObserver(([e]) => nav.classList.toggle('nav--light', !e.isIntersecting), { threshold: 0.05 }).observe(hero);
+
+  // ── Hero image crossfade ──
+  const IMAGES = [
+    'projects/Mycelium/f0475e99-ce15-47ae-9159-c1cc269371f0.jpg',
+    'projects/En%20(Earthen%20Structures)/PXL_20250926_133105055.jpg',
+    'projects/Biocomposite%20Materials/_MG_5141.jpeg',
+    'projects/Gcode%20Exploration/PXL_20251004_210901351.jpg',
+    'projects/Lighting/PXL_20251128_001943769.jpg',
+    'projects/R%26D%20Production%20Systems/20210409_171746.jpg',
+  ];
+
+  const slideA = document.getElementById('heroSlideA');
+  const slideB = document.getElementById('heroSlideB');
+  let imgIdx = 0;
+  let useA   = true;
+
+  slideA.style.backgroundImage = `url(${IMAGES[0]})`;
+  slideA.style.opacity = '1';
+  slideB.style.opacity = '0';
+
+  // ── Hero word rotation ──
+  const WORDS  = ['Materials', 'Systems', 'Spaces', 'Products', 'Visuals'];
+  const wordEl = document.getElementById('hero-word');
+  let wordIdx  = 0;
+
+  setInterval(() => {
+    // Cycle both word and image together
+    wordEl.classList.add('word-exit');
+
+    setTimeout(() => {
+      wordIdx = (wordIdx + 1) % WORDS.length;
+      imgIdx  = (imgIdx  + 1) % IMAGES.length;
+
+      wordEl.textContent = WORDS[wordIdx];
+      wordEl.classList.remove('word-exit');
+      wordEl.classList.add('word-enter');
+      requestAnimationFrame(() => requestAnimationFrame(() => wordEl.classList.remove('word-enter')));
+
+      const next = useA ? slideB : slideA;
+      const curr = useA ? slideA : slideB;
+      next.style.backgroundImage = `url(${IMAGES[imgIdx]})`;
+      next.style.opacity = '1';
+      curr.style.opacity = '0';
+      useA = !useA;
+    }, 350);
+  }, 3000);
+</script>
+</body>
+</html>

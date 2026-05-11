@@ -1,0 +1,147 @@
+STUDIO VERDEROSA — PROJECT CONTENT
+===================================
+Canonical source for all project data.
+Sync with the PROJECTS array in work.html when editing.
+
+Featured: yes → appears in Selected Work gallery on index.html
+Featured: no  → appears only on work.html
+
+
+─────────────────────────────────────
+Anthropodome
+─────────────────────────────────────
+Title: Anthropodome
+Year: 2019
+Tags: Materials, Spaces
+Featured: no
+Description: A temporary pavilion concept developed for Boom Festival. A timber lattice structure clad on one side with local construction waste and on the other with foraged natural materials — staging a quiet conversation between abundance and disposal. The project raised awareness of the construction waste crisis while offering an intimate, shaded space for rest and connection.
+
+
+─────────────────────────────────────
+Bike Hanger
+─────────────────────────────────────
+Title: Bike Hanger
+Year: 2022
+Tags: Products, Systems
+Featured: no
+Description: A CNC-milled wall-mounted bike hanger system, designed and fabricated in-house to accommodate the growing fleet of bikes in our office. Clean geometry, minimal footprint.
+
+
+─────────────────────────────────────
+Biocomposite Materials
+─────────────────────────────────────
+Title: Biocomposite Materials
+Year: 2018–2022
+Tags: Materials, Systems
+Featured: yes
+Description: An exploration of texture, colour, and material possibility using a fully bio-based composite of natural adhesives and agricultural and food by-products. Over four years of research at Biohm, the material was scaled from bench prototype to a production output of 6m² per day — yielding sheets up to 1.6 × 1.2m suitable for interior cladding, decoration, and display.
+
+
+─────────────────────────────────────
+Ceramics
+─────────────────────────────────────
+Title: Ceramics
+Year:
+Tags: Products, Experiments
+Featured: no
+Description:
+
+
+─────────────────────────────────────
+Climbing Walls
+─────────────────────────────────────
+Title: Climbing Walls
+Year:
+Tags: Experiments
+Featured: no
+Description:
+
+
+─────────────────────────────────────
+DeN
+─────────────────────────────────────
+Title: DeN
+Year:
+Tags:
+Featured: no
+Description:
+
+
+─────────────────────────────────────
+En
+─────────────────────────────────────
+Title: En
+Year: 2025
+Tags: Materials, Spaces, Systems
+Featured: yes
+Description: A system of small shelters for one to three people — designed as intimate spaces to pause, work, or converse. En is fabricated through large-scale 3D printing using a mix of lime and waste construction soil, reducing the transport burden of soil disposal while adding value to outdoor space. The compact footprint of each structure allows placement with minimal infrastructure and no planning permission, integrating seamlessly into most construction projects.
+
+
+─────────────────────────────────────
+Gcode Exploration
+─────────────────────────────────────
+Title: Gcode Exploration
+Year: 2025–
+Tags: Systems, Products
+Featured: yes
+Description: An ongoing series of experiments at the edge of what commercial 3D printers can do. Writing custom toolpaths directly in G-code opens up geometries and surface behaviours inaccessible to standard slicing software — including non-planar printing, complex overhangs, and surface logic that emerges from the machine's own movement.
+
+
+─────────────────────────────────────
+Illustrations
+─────────────────────────────────────
+Title: Illustrations
+Year:
+Tags:
+Featured: no
+Description:
+
+
+─────────────────────────────────────
+Lighting
+─────────────────────────────────────
+Title: Lighting
+Year: 2025–
+Tags: Products, Materials
+Featured: yes
+Description: Handmade luminaires studying material diffusion and the transformation of light through form.
+
+
+─────────────────────────────────────
+Mycelium
+─────────────────────────────────────
+Title: Mycelium
+Year: 2018–2022
+Tags: Materials, Systems
+Featured: yes
+Description: Mycelium is a material that negotiates. Its growth creates a three-way conversation between design intent, the organism itself, and ambient environmental conditions — producing surfaces, textures, and structural properties that are genuinely one of a kind. During four years at Biohm, the production system was developed to industrial pilot scale: custom R&D machinery for standardised panel production and bespoke large-scale installations.
+
+
+─────────────────────────────────────
+R&D Production Systems
+─────────────────────────────────────
+Title: R&D Production Systems
+Year: 2018–2022
+Tags: Systems, Products
+Featured: yes
+Description: Custom machinery designed to bridge the gap between lab and production scale. Built to test and iterate manufacturing processes at high throughput — de-risking product development through rapid physical iteration rather than simulation alone.
+
+
+─────────────────────────────────────
+Spaces
+─────────────────────────────────────
+Title: Spaces
+Year:
+Tags: Spaces, Systems
+Featured: no
+Description: From container offices and pilot production plants to full R&D complexes, Studio Verderosa supports clients through every stage of a project — pre-architecture concept development, in-house project management through construction, bespoke product design, and the coordination of stakeholder engagement throughout.
+
+
+─────────────────────────────────────
+Toci
+─────────────────────────────────────
+Title: Toci
+Year:
+Tags:
+Featured: no
+Description: Toci is a floating ecosystem node — a platform for deploying habitats and environmental technologies to repair damaged ecosystems. Equal parts infrastructure and living system, it is designed to operate where conventional construction cannot.

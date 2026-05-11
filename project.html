@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project — Studio Verderosa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  :root {
+    --bg: #fff;
+    --fg: #0a0a0a;
+    --muted: #737373;
+    --border: #e5e5e5;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter Tight', sans-serif;
+    background: var(--bg);
+    color: var(--fg);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── (always light on project pages) */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.375rem 2.5rem;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo img {
+    height: 30px;
+    display: block;
+    transition: opacity 0.2s;
+  }
+  .nav-logo:hover img { opacity: 0.5; }
+
+  .nav-links {
+    display: flex;
+    list-style: none;
+    gap: 2.25rem;
+  }
+  .nav-links a {
+    font-size: 0.8rem;
+    font-weight: 400;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: -0.01em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--fg); }
+
+  /* ── PAGE WRAPPER ── */
+  .project-wrap {
+    padding-top: 4.5rem; /* nav height offset */
+  }
+
+  /* ── BACK LINK ── */
+  .project-back {
+    padding: 2rem 2.5rem 1.75rem;
+  }
+  .project-back a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.8rem;
+    font-weight: 400;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: -0.01em;
+    transition: color 0.2s;
+  }
+  .project-back a:hover { color: var(--fg); }
+
+  /* ── HORIZONTAL GALLERY ── */
+  .gallery {
+    display: flex;
+    overflow-x: auto;
+    overflow-y: hidden;
+    gap: 0.5rem;
+    padding: 0 2.5rem;
+    height: 68vh;
+    min-height: 400px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x proximity;
+  }
+  .gallery::-webkit-scrollbar { display: none; }
+
+  .gallery-slide {
+    flex-shrink: 0;
+    height: 100%;
+    border-radius: 0.5rem;
+    overflow: hidden;
+    background: #f0ede8;
+    scroll-snap-align: start;
+  }
+  /* Landscape 3:2 */
+  .gallery-slide { width: calc(68vh * 1.5); }
+  /* Portrait override */
+  .gallery-slide--portrait { width: calc(68vh * 0.667); }
+
+  .gallery-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* Trailing spacer so last image isn't flush */
+  .gallery::after {
+    content: '';
+    flex-shrink: 0;
+    width: 2rem;
+  }
+
+  /* ── PROJECT INFO ── */
+  .project-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 4rem;
+    padding: 3.5rem 2.5rem 6rem;
+  }
+
+  .project-info-text { max-width: 580px; }
+
+  .project-cat {
+    font-size: 0.75rem;
+    font-weight: 400;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 0.875rem;
+  }
+
+  .project-title {
+    font-family: 'Instrument Serif', serif;
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    line-height: 0.96;
+    letter-spacing: -0.03em;
+    color: var(--fg);
+    margin-bottom: 1.75rem;
+  }
+
+  .project-desc {
+    font-size: 1rem;
+    font-weight: 300;
+    line-height: 1.7;
+    color: #3a3a3a;
+    letter-spacing: -0.01em;
+    max-width: 52ch;
+  }
+
+  /* ── TAGS ── */
+  .project-tags {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.4rem;
+    flex-shrink: 0;
+  }
+
+  .proj-tag {
+    font-size: 0.775rem;
+    font-weight: 400;
+    color: var(--muted);
+    letter-spacing: -0.005em;
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 0.3rem 0.75rem;
+    white-space: nowrap;
+  }
+
+  .project-year {
+    font-size: 0.725rem;
+    color: var(--border);
+    letter-spacing: -0.005em;
+    margin-top: 0.5rem;
+    text-align: right;
+  }
+
+  /* ── NEXT PROJECT ── */
+  .project-next {
+    border-top: 1px solid var(--border);
+    padding: 2.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .project-next-label {
+    font-size: 0.75rem;
+    font-weight: 400;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .project-next-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: 1.5rem;
+    letter-spacing: -0.02em;
+    color: var(--fg);
+    text-decoration: none;
+    transition: opacity 0.2s;
+  }
+  .project-next-link:hover { opacity: 0.55; }
+</style>
+</head>
+<body>
+
+<!-- ── NAVIGATION ── -->
+<nav>
+  <a href="/" class="nav-logo">
+    <img src="brand_assets/logo.png" alt="Studio Verderosa">
+  </a>
+  <ul class="nav-links">
+    <li><a href="/#work">Work</a></li>
+    <li><a href="/#about">About</a></li>
+    <li><a href="/#services">Services</a></li>
+    <li><a href="/#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="project-wrap">
+
+  <div class="project-back">
+    <a href="/">
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+        <path d="M7.5 2L3 6l4.5 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      Selected Work
+    </a>
+  </div>
+
+  <!-- Gallery injected by JS -->
+  <div class="gallery" id="gallery"></div>
+
+  <!-- Info section injected by JS -->
+  <div class="project-info">
+    <div class="project-info-text">
+      <p class="project-cat" id="projCat"></p>
+      <h1 class="project-title" id="projTitle"></h1>
+      <p class="project-desc" id="projDesc"></p>
+    </div>
+    <div class="project-tags" id="projTags"></div>
+  </div>
+
+  <!-- Next project -->
+  <div class="project-next" id="projectNext"></div>
+
+</div>
+
+<script>
+const PROJECTS = [
+  {
+    id: 'en',
+    title: 'En',
+    category: 'Spaces',
+    description: 'A system of small shelters for one to three people — designed as intimate spaces to pause, work, or converse. En is fabricated through large-scale 3D printing using a mix of lime and waste construction soil, reducing the transport burden of soil disposal while adding value to outdoor space. The compact footprint of each structure allows placement with minimal infrastructure and no planning permission, integrating seamlessly into most construction projects.',
+    tags: ['Materials', 'Spaces', 'Systems'],
+    year: '2025',
+    images: [
+      { url: 'projects/En%20(Earthen%20Structures)/PXL_20250926_133105055.jpg', portrait: true  },
+      { url: 'projects/En%20(Earthen%20Structures)/PXL_20250926_124604790.jpg', portrait: true  },
+      { url: 'projects/En%20(Earthen%20Structures)/PXL_20250925_100537195.jpg', portrait: false },
+      { url: 'projects/En%20(Earthen%20Structures)/PXL_20251107_210415187.jpg', portrait: true  },
+      { url: 'projects/En%20(Earthen%20Structures)/PXL_20251121_155206449.jpg', portrait: true  },
+    ],
+  },
+  {
+    id: 'mycelium',
+    title: 'Mycelium',
+    category: 'Materials',
+    description: 'Mycelium is a material that negotiates. Its growth creates a three-way conversation between design intent, the organism itself, and ambient environmental conditions — producing surfaces, textures, and structural properties that are genuinely one of a kind. During four years at Biohm, the production system was developed to industrial pilot scale: custom R&D machinery for standardised panel production and bespoke large-scale installations.',
+    tags: ['Materials', 'Experiments', 'Systems'],
+    year: '2018–2022',
+    images: [
+      { url: 'projects/Mycelium/f0475e99-ce15-47ae-9159-c1cc269371f0.jpg',    portrait: false },
+      { url: 'projects/Mycelium/Screenshot%202026-05-11%20150540.png',         portrait: true  },
+      { url: 'projects/Mycelium/1b32ca2c-cec8-4e79-9a4d-0b6e19862054.jpg',    portrait: true  },
+      { url: 'projects/Mycelium/20210415_182103.jpg',                          portrait: false },
+    ],
+  },
+  {
+    id: 'biocomposite-materials',
+    title: 'Biocomposite Materials',
+    category: 'Materials',
+    description: 'An exploration of texture, colour, and material possibility using a fully bio-based composite of natural adhesives and agricultural and food by-products. Over four years of research at Biohm, the material was scaled from bench prototype to a production output of 6m² per day — yielding sheets up to 1.6 × 1.2m suitable for interior cladding, decoration, and display.',
+    tags: ['Materials', 'Systems', 'Experiments'],
+    year: '2018–2022',
+    images: [
+      { url: 'projects/Biocomposite%20Materials/_MG_5163.jpeg',                                        portrait: false },
+      { url: 'projects/Biocomposite%20Materials/_MG_5141.jpeg',                                        portrait: false },
+      { url: 'projects/Biocomposite%20Materials/_MG_5199.jpeg',                                        portrait: false },
+      { url: 'projects/Biocomposite%20Materials/PensieroMateria%20_%20PEEL%202.jpeg',                  portrait: false },
+      { url: 'projects/Biocomposite%20Materials/16db41f8-60c6-4d69-8a44-4a05eb76b65a.jpg',             portrait: false },
+    ],
+  },
+  {
+    id: 'gcode-exploration',
+    title: 'Gcode Exploration',
+    category: 'Experiments',
+    description: 'An ongoing series of experiments at the edge of what commercial 3D printers can do. Writing custom toolpaths directly in G-code opens up geometries and surface behaviours inaccessible to standard slicing software — including non-planar printing, complex overhangs, and surface logic that emerges from the machine\'s own movement.',
+    tags: ['Systems', 'Products', 'Experiments'],
+    year: '2025–',
+    images: [
+      { url: 'projects/Gcode%20Exploration/PXL_20251108_130848071.jpg', portrait: false },
+      { url: 'projects/Gcode%20Exploration/PXL_20251004_210901351.jpg', portrait: true  },
+      { url: 'projects/Gcode%20Exploration/PXL_20260422_221447016.jpg', portrait: true  },
+      { url: 'projects/Gcode%20Exploration/PXL_20260422_221531867.jpg', portrait: true  },
+      { url: 'projects/Gcode%20Exploration/PXL_20251108_130902747.jpg', portrait: false },
+    ],
+  },
+  {
+    id: 'lighting',
+    title: 'Lighting',
+    category: 'Products',
+    description: 'A collection of handmade luminaires exploring material quality, diffusion behaviour, and the relationship between form and light. Each piece is made from found or fabricated materials — studying how surface, thickness, and geometry determine the quality and character of emitted light.',
+    tags: ['Products', 'Materials', 'Visuals'],
+    year: '2025–',
+    images: [
+      { url: 'projects/Lighting/PXL_20251128_001943769.jpg',  portrait: true  },
+      { url: 'projects/Lighting/PXL_20251012_170616249.jpg',  portrait: true  },
+      { url: 'projects/Lighting/PXL_20251012_170639654.jpg',  portrait: true  },
+      { url: 'projects/Lighting/PXL_20251012_171224723.jpg',  portrait: true  },
+      { url: 'projects/Lighting/PXL_20260422_221447016.jpg',  portrait: true  },
+    ],
+  },
+  {
+    id: 'rd-production-systems',
+    title: 'R&D Production Systems',
+    category: 'Systems',
+    description: 'Custom machinery designed to bridge the gap between lab and production scale. Built to test and iterate manufacturing processes at high throughput — de-risking product development through rapid physical iteration rather than simulation alone.',
+    tags: ['Systems', 'Products', 'Materials'],
+    year: '2018–2022',
+    images: [
+      { url: 'projects/R%26D%20Production%20Systems/20210409_171746.jpg',  portrait: false },
+      { url: 'projects/R%26D%20Production%20Systems/20211210_114849.jpg',  portrait: false },
+      { url: 'projects/R%26D%20Production%20Systems/20220928_131004.jpg',  portrait: false },
+      { url: 'projects/R%26D%20Production%20Systems/20201214_124350.jpg',  portrait: false },
+      { url: 'projects/R%26D%20Production%20Systems/20220411_104204.jpg',  portrait: false },
+    ],
+  },
+  {
+    id: 'spaces',
+    title: 'Spaces',
+    category: 'Spaces',
+    description: 'From container offices and pilot production plants to full R&D complexes, Studio Verderosa supports clients through every stage of a project — pre-architecture concept development, in-house project management through construction, bespoke product design, and the coordination of stakeholder engagement throughout.',
+    tags: ['Spaces', 'Systems'],
+    year: '',
+    images: [
+      { url: 'projects/Spaces/PXL_20251119_160752827.jpg', portrait: false },
+      { url: 'projects/Spaces/PXL_20251119_160937748.jpg', portrait: false },
+      { url: 'projects/Spaces/PXL_20251119_161014609.jpg', portrait: false },
+      { url: 'projects/Spaces/20210129_170651.jpg',        portrait: false },
+      { url: 'projects/Spaces/20210722_175808.jpg',        portrait: false },
+    ],
+  },
+  {
+    id: 'bike-hanger',
+    title: 'Bike Hanger',
+    category: 'Products',
+    description: 'A CNC-milled wall-mounted bike hanger system, designed and fabricated in-house to accommodate the growing fleet of bikes in our office. Clean geometry, minimal footprint.',
+    tags: ['Products', 'Systems'],
+    year: '2022',
+    images: [
+      { url: 'projects/Bike%20Hanger/20210922_152158.jpg', portrait: false },
+      { url: 'projects/Bike%20Hanger/20210909_160818.jpg', portrait: false },
+      { url: 'projects/Bike%20Hanger/20210922_152207.jpg', portrait: false },
+    ],
+  },
+  {
+    id: 'illustrations',
+    title: 'Illustrations',
+    category: 'Visuals',
+    description: 'A body of hand-drawn work developed alongside other studio projects — exploring figure, texture, and surface through ink, paint, and mark-making. Made independently, without brief or client, as a practice of attention.',
+    tags: ['Visuals'],
+    year: '',
+    images: [
+      { url: 'projects/Illustrations/PXL_20250907_005047023.jpg', portrait: true  },
+      { url: 'projects/Illustrations/PXL_20250909_190341596.jpg', portrait: true  },
+      { url: 'projects/Illustrations/IMG_1351.PNG',               portrait: false },
+      { url: 'projects/Illustrations/IMG_1354.PNG',               portrait: false },
+      { url: 'projects/Illustrations/IMG_0096.PNG',               portrait: false },
+    ],
+  },
+  {
+    id: 'climbing-walls',
+    title: 'Climbing Walls',
+    category: 'Experiments',
+    description: 'Custom climbing wall design and fabrication — from competition volumes to bespoke permanent installations. Each project negotiates the geometry of movement within available space, using CNC-milled plywood and custom hardware.',
+    tags: ['Experiments', 'Spaces'],
+    year: '',
+    images: [
+      { url: 'projects/Climbing%20Walls/20210630_200112.jpg', portrait: false },
+    ],
+  },
+];
+
+// Read project from URL
+const params  = new URLSearchParams(location.search);
+const id      = params.get('id') || '';
+const idx     = PROJECTS.findIndex(p => p.id === id);
+const project = PROJECTS[idx];
+
+if (!project) { location.href = '/'; }
+
+// Set page title
+document.title = `${project.title} — Studio Verderosa`;
+
+// Build gallery
+const gallery = document.getElementById('gallery');
+project.images.forEach(img => {
+  const slide = document.createElement('div');
+  slide.className = 'gallery-slide' + (img.portrait ? ' gallery-slide--portrait' : '');
+  const el = document.createElement('img');
+  el.src = img.url;
+  el.alt = project.title;
+  el.loading = 'lazy';
+  slide.appendChild(el);
+  gallery.appendChild(slide);
+});
+
+// Populate info
+document.getElementById('projCat').textContent   = project.category;
+document.getElementById('projTitle').textContent  = project.title;
+document.getElementById('projDesc').textContent   = project.description;
+
+const tagsEl = document.getElementById('projTags');
+project.tags.forEach(t => {
+  const span = document.createElement('span');
+  span.className = 'proj-tag';
+  span.textContent = t;
+  tagsEl.appendChild(span);
+});
+
+const yearEl = document.createElement('p');
+yearEl.className = 'project-year';
+yearEl.textContent = project.year;
+tagsEl.appendChild(yearEl);
+
+// Next project link
+const nextProject = PROJECTS[(idx + 1) % PROJECTS.length];
+const nextEl = document.getElementById('projectNext');
+nextEl.innerHTML = `
+  <span class="project-next-label">Next project</span>
+  <a href="project.html?id=${nextProject.id}" class="project-next-link">
+    ${nextProject.title}
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+      <path d="M3 13L13 3M13 3H6M13 3V10" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </a>
+`;
+</script>
+</body>
+</html>
