@@ -28,7 +28,7 @@
     overflow-x: hidden;
   }
 
-  /* ── NAV ── (always light on project pages) */
+  /* ── NAV ── */
   nav {
     position: fixed;
     top: 0; left: 0; right: 0;
@@ -66,12 +66,12 @@
 
   /* ── PAGE WRAPPER ── */
   .project-wrap {
-    padding-top: 4.5rem; /* nav height offset */
+    padding-top: 4.5rem;
   }
 
   /* ── BACK LINK ── */
   .project-back {
-    padding: 2rem 2.5rem 1.75rem;
+    padding: 2rem 2.5rem 0;
   }
   .project-back a {
     display: inline-flex;
@@ -86,58 +86,16 @@
   }
   .project-back a:hover { color: var(--fg); }
 
-  /* ── HORIZONTAL GALLERY ── */
-  .gallery {
-    display: flex;
-    overflow-x: auto;
-    overflow-y: hidden;
-    gap: 0.5rem;
-    padding: 0 2.5rem;
-    height: 50vh;
-    min-height: 320px;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
-    scroll-snap-type: x proximity;
-  }
-  .gallery::-webkit-scrollbar { display: none; }
-
-  .gallery-slide {
-    flex-shrink: 0;
-    height: 100%;
-    border-radius: 0.5rem;
-    overflow: hidden;
-    background: #f0ede8;
-    scroll-snap-align: start;
-  }
-  /* Landscape 3:2 */
-  .gallery-slide { width: calc(50vh * 1.5); }
-  /* Portrait 2:3 */
-  .gallery-slide--portrait { width: calc(50vh * 0.667); }
-
-  .gallery-slide img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
-
-  /* Trailing spacer so last image isn't flush */
-  .gallery::after {
-    content: '';
-    flex-shrink: 0;
-    width: 2rem;
-  }
-
-  /* ── PROJECT INFO ── */
-  .project-info {
+  /* ── PROJECT HEADER ── */
+  .project-header {
     display: flex;
     justify-content: space-between;
     align-items: flex-end;
     gap: 4rem;
-    padding: 3.5rem 2.5rem 6rem;
+    padding: 3rem 2.5rem 3.25rem;
   }
 
-  .project-info-text { max-width: 580px; }
+  .project-header-main { max-width: 580px; }
 
   .project-cat {
     font-size: 0.75rem;
@@ -164,6 +122,17 @@
     color: #3a3a3a;
     letter-spacing: -0.01em;
     max-width: 52ch;
+  }
+
+  .project-sub-label {
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: var(--muted);
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    max-width: 52ch;
+    margin-top: 1.75rem;
+    margin-bottom: -0.5rem;
   }
 
   /* ── TAGS ── */
@@ -194,6 +163,160 @@
     text-align: right;
   }
 
+  /* ── DIVIDER ── */
+  .project-divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 0 2.5rem;
+  }
+
+  /* ── STAGGERED GALLERY ── */
+  .gallery-grid {
+    padding: 3rem 2.5rem 5rem;
+    columns: 2;
+    column-gap: 0.625rem;
+  }
+
+  .gallery-item {
+    break-inside: avoid;
+    margin-bottom: 0.625rem;
+    overflow: hidden;
+    cursor: zoom-in;
+    position: relative;
+    background: #f0ede8;
+    display: block;
+  }
+
+  .gallery-item img,
+  .gallery-item video {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: transform 0.55s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  .gallery-item:hover img,
+  .gallery-item:hover video {
+    transform: scale(1.025);
+  }
+
+  .gallery-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 3rem 1rem 0.875rem;
+    background: linear-gradient(to top, rgba(0,0,0,0.62) 0%, transparent 100%);
+    color: rgba(255,255,255,0.88);
+    letter-spacing: -0.005em;
+    line-height: 1.45;
+    opacity: 0;
+    transform: translateY(0.3rem);
+    transition: opacity 0.22s, transform 0.22s;
+    pointer-events: none;
+  }
+
+  .gallery-item:hover .gallery-caption {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .gc-label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 500;
+    margin-bottom: 0.2rem;
+  }
+
+  .gc-text {
+    display: block;
+    font-size: 0.7rem;
+    font-weight: 300;
+    color: rgba(255,255,255,0.72);
+    line-height: 1.5;
+  }
+
+  /* ── LIGHTBOX ── */
+  .lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(8, 8, 8, 0.93);
+    align-items: center;
+    justify-content: center;
+  }
+  .lightbox.is-open { display: flex; }
+
+  .lightbox-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 88vw;
+  }
+
+  .lightbox-img,
+  .lightbox-video {
+    max-width: 88vw;
+    max-height: 82vh;
+    object-fit: contain;
+    display: block;
+  }
+
+  .lightbox-video { outline: none; }
+
+  .lightbox-caption {
+    margin-top: 1rem;
+    font-size: 0.775rem;
+    font-weight: 300;
+    color: rgba(255,255,255,0.45);
+    letter-spacing: -0.005em;
+    text-align: center;
+  }
+
+  .lightbox-close {
+    position: fixed;
+    top: 1.5rem;
+    right: 1.75rem;
+    background: none;
+    border: none;
+    color: rgba(255,255,255,0.4);
+    cursor: pointer;
+    padding: 0.5rem;
+    line-height: 1;
+    transition: color 0.15s;
+    display: flex;
+    align-items: center;
+  }
+  .lightbox-close:hover { color: #fff; }
+
+  .lightbox-arrow {
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: rgba(255,255,255,0.3);
+    cursor: pointer;
+    padding: 1.25rem;
+    transition: color 0.15s;
+    display: flex;
+    align-items: center;
+  }
+  .lightbox-arrow:hover { color: rgba(255,255,255,0.88); }
+  .lightbox-arrow--prev { left: 1rem; }
+  .lightbox-arrow--next { right: 1rem; }
+
+  .lightbox-counter {
+    position: fixed;
+    bottom: 1.75rem;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.7rem;
+    color: rgba(255,255,255,0.25);
+    letter-spacing: 0.08em;
+  }
+
   /* ── NEXT PROJECT ── */
   .project-next {
     border-top: 1px solid var(--border);
@@ -222,6 +345,17 @@
     transition: opacity 0.2s;
   }
   .project-next-link:hover { opacity: 0.55; }
+
+  /* ── MOBILE ── */
+  @media (max-width: 640px) {
+    .project-header {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2rem;
+    }
+    .project-tags { align-items: flex-start; }
+    .gallery-grid { columns: 1; }
+  }
 </style>
 </head>
 <body>
@@ -234,7 +368,6 @@
   <ul class="nav-links">
     <li><a href="work.html">Work</a></li>
     <li><a href="/#about">About</a></li>
-    <li><a href="/#services">Services</a></li>
     <li><a href="/#contact">Contact</a></li>
   </ul>
 </nav>
@@ -250,12 +383,9 @@
     </a>
   </div>
 
-  <!-- Gallery injected by JS -->
-  <div class="gallery" id="gallery"></div>
-
-  <!-- Info section injected by JS -->
-  <div class="project-info">
-    <div class="project-info-text">
+  <!-- Project header -->
+  <div class="project-header">
+    <div class="project-header-main">
       <p class="project-cat" id="projCat"></p>
       <h1 class="project-title" id="projTitle"></h1>
       <p class="project-desc" id="projDesc"></p>
@@ -263,9 +393,39 @@
     <div class="project-tags" id="projTags"></div>
   </div>
 
+  <hr class="project-divider">
+
+  <!-- Staggered gallery — built by JS -->
+  <div class="gallery-grid" id="galleryGrid"></div>
+
   <!-- Next project -->
   <div class="project-next" id="projectNext"></div>
 
+</div>
+
+<!-- ── LIGHTBOX ── -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Close">
+    <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+      <path d="M3 3l12 12M15 3L3 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>
+  </button>
+  <button class="lightbox-arrow lightbox-arrow--prev" id="lightboxPrev" aria-label="Previous image">
+    <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+      <path d="M14 4L7 11l7 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </button>
+  <div class="lightbox-inner">
+    <img class="lightbox-img" id="lightboxImg" alt="">
+    <video class="lightbox-video" id="lightboxVideo" controls playsinline style="display:none"></video>
+    <p class="lightbox-caption" id="lightboxCaption"></p>
+  </div>
+  <button class="lightbox-arrow lightbox-arrow--next" id="lightboxNext" aria-label="Next image">
+    <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+      <path d="M8 4l7 7-7 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </button>
+  <span class="lightbox-counter" id="lightboxCounter"></span>
 </div>
 
 <script>
@@ -274,28 +434,38 @@ const PROJECTS = [
     id: 'en',
     title: 'En',
     category: 'Spaces',
-    description: 'A system of small shelters for one to three people — designed as intimate spaces to pause, work, or converse. En is fabricated through large-scale 3D printing using a mix of lime and waste construction soil, reducing the transport burden of soil disposal while adding value to outdoor space. The compact footprint of each structure allows placement with minimal infrastructure and no planning permission, integrating seamlessly into most construction projects.',
+    description: "A construction site's soil is one of its most awkward outputs: heavy, low value, and expensive to take away. En turns it into the building.\n\nPrinted at large scale from a mix of lime and waste construction soil, En is a system of small shelters for one to three people, intimate spaces to pause, work, or converse. Each one keeps a site's soil on site, and its compact footprint means it can usually be placed without planning permission and with minimal groundwork.\n\nA small ventilation system, lighting and a wifi repeater, combined with the natural insulation and vapour permeability of soil printing, create ideal working conditions for a few hours of work on the go.\n\n## Origins\n\nEn was originally conceived as workspace for nomadic workers in public parks. A pay-as-you-go booking system lets councils earn revenue to maintain the park, while giving people the mental and physical benefits of working in green space rather than at a desk.",
     tags: ['Materials', 'Spaces', 'Systems'],
     year: '2025',
     images: [
-      { url: 'projects/En%20(Earthen%20Structures)/1.png', portrait: false },
-      { url: 'projects/En%20(Earthen%20Structures)/2.png', portrait: false },
-      { url: 'projects/En%20(Earthen%20Structures)/3.jpg', portrait: true  },
-      { url: 'projects/En%20(Earthen%20Structures)/4.jpg', portrait: true  },
+      { url: 'projects/En%20(Earthen%20Structures)/1.png',                                               portrait: false },
+      { url: 'projects/En%20(Earthen%20Structures)/2.png',                                               portrait: false },
+      { url: 'projects/En%20(Earthen%20Structures)/3.png',                                               portrait: true  },
+      { url: 'projects/En%20(Earthen%20Structures)/A%20scaled%20wall%20section%20test.jpg',              portrait: false, caption: { label: 'A scaled wall section test', text: 'A print height test fell in an aesthetic way.' } },
+      { url: 'projects/En%20(Earthen%20Structures)/Testing%20the%20WASP%20printing%20crane%20after%20assembly.jpg', portrait: false, caption: { label: 'WASP printing crane', text: 'Testing a WASP printing crane after assembling it at the Innovation Nursery.' } },
     ],
   },
   {
     id: 'mycelium',
     title: 'Mycelium',
     category: 'Materials',
-    description: 'Mycelium is a material that negotiates. Its growth creates a three-way conversation between design intent, the organism itself, and ambient environmental conditions — producing surfaces, textures, and structural properties that are genuinely one of a kind. During four years at Biohm, the production system was developed to industrial pilot scale: custom R&D machinery for standardised panel production and bespoke large-scale installations.',
+    description: 'Mycelium can be grown into almost any form. Its foam-like properties make it an interesting alternative to some of construction\'s hardest materials to dispose of.\n\nOver my six years at Biohm I took it from a single-person container lab to a warehouse operation; from small samples to a construction standard panel of 2440 × 1220 × 75mm.\n\nMost of that work was engineering, from custom pasteurisation and packing machinery to moulds designed around cost and cleanability. Standardisation was the key to a lean production environment and very predictable material properties.\n\nAlong the way I learned to admire the material\'s quirks, which now inform my sculptural exploration of it.',
     tags: ['Materials', 'Experiments', 'Systems'],
     year: '2018–2022',
     images: [
       { url: 'projects/Mycelium/1.avif', portrait: false },
       { url: 'projects/Mycelium/2.png',  portrait: false },
-      { url: 'projects/Mycelium/3.png',  portrait: false },
       { url: 'projects/Mycelium/4.png',  portrait: false },
+      { url: 'projects/Mycelium/Large%20Panels.png',        portrait: false, caption: { label: 'Large panel',          text: "A world first: a 'standard' size mycelium panel, 2440 × 1220 × 75mm." } },
+      { url: 'projects/Mycelium/Modifying%20equipment.jpg', portrait: false, caption: { label: 'Modifying equipment',  text: 'Modifying existing tools from agriculture, food and industrial production can be a shortcut to expanding production capacity.' } },
+      { url: 'projects/Mycelium/Foams.png',                 portrait: false, caption: { label: 'Foams',               text: 'By creating specific growing conditions, mycelium can be triggered to produce thick foams of pure hyphae.' } },
+      { url: 'projects/Mycelium/Foaming%20Chamber.jpg',     portrait: false, caption: { label: 'Foaming chamber',     text: 'A small incubator built to prototype the theory of mycelium foam creation.' } },
+      { url: 'projects/Mycelium/Molds.jpg',                 portrait: false, caption: { label: 'Moulds',              text: 'Mould making is a crucial challenge of mycelium manufacturing. Durability, cost, cleanability and storage all play a role in creating a lean manufacturing environment.' } },
+      { url: 'projects/Mycelium/Coating%20Machine.jpg',     portrait: false, caption: { label: 'Coating machine',         text: 'A coating machine built to handle a range of experimental coatings, designed to trial a variety of formulas in a standardised method on the journey to accreditation.' } },
+      { url: 'projects/Mycelium/Steaming%20machine.jpg',    portrait: false, caption: { label: 'Pasteurization machine', text: 'A custom-built steam pasteurisation machine, capable of processing 250kg of substrate in a single batch.' } },
+      { url: 'projects/Mycelium/20230308_082639.jpg',        portrait: false },
+      { url: 'projects/Mycelium/Packing%20Machine.png',     portrait: false, caption: { label: 'Packing machine',        text: 'An early test of the packing machine. Designed around our standard panel size, it let operators fill the moulds quickly and repeatedly at a set density, bringing growth speed and final material properties within acceptable manufacturing specifications.' } },
+      { url: 'projects/Mycelium/Sustainable-Workspaces-by-Material-Works-Architecture-%C2%A9-Jim-Stephenson-51%20%281%29.jpg', portrait: false, caption: { label: 'Sustainable Workspaces', text: 'Mycelium baffles decorate the bar at sustainable workspaces london.' } },
     ],
   },
   {
@@ -306,10 +476,14 @@ const PROJECTS = [
     tags: ['Materials', 'Systems', 'Experiments'],
     year: '2018–2022',
     images: [
-      { url: 'projects/Biocomposite%20Materials/1.jpeg', portrait: false },
-      { url: 'projects/Biocomposite%20Materials/2.jpeg', portrait: false },
-      { url: 'projects/Biocomposite%20Materials/3.jpeg', portrait: false },
-      { url: 'projects/Biocomposite%20Materials/4.jpeg', portrait: false },
+      { url: 'projects/Biocomposite%20Materials/5_Project%20PEEL_PensieroMateria%20Studio.jpeg',                                        portrait: false, caption: { label: 'PEEL',                  text: "A collaboration with Pensiero Materia Studio. Orange peel from the canteen of Google's London office was used to CNC this unique lampshade, exhibited at Milan Design Week." } },
+      { url: 'projects/Biocomposite%20Materials/Obscure.png',                                                                            portrait: false, caption: { label: 'OBSCURE',              text: 'Drape moulding was implemented on our material. This exploration of traditional manufacturing techniques with new materials gave birth to OBSCURE, a collection of fully bio-based luminaires.' } },
+      { url: 'projects/Biocomposite%20Materials/Raiser.jpg',                                                                             portrait: false, caption: { label: 'Raiser',               text: "A prototype raiser made of orange peel from the canteen of Google's London office." } },
+      { url: 'projects/Biocomposite%20Materials/Palette.jpeg',                                                                           portrait: false, caption: { label: 'Palette',              text: 'Orange peel, cocoa husks, coffee chaff, sugar cane and other local waste, mixed with a bio-based binder to create a versatile material.' } },
+      { url: 'projects/Biocomposite%20Materials/Feedstock.jpg',                                                                          portrait: false, caption: { label: 'Feedstock',            text: 'Fresh orange peel from local offices and juicers arrived at our production facility, where it was dehydrated, milled and turned into sheet material.' } },
+      { url: 'projects/Biocomposite%20Materials/Noguchi.png',                                                                            portrait: false, caption: { label: 'Noguchi',              text: 'A private commission in orange peel and coffee chaff composite. A familiar form, used to test how the material performs in a piece meant to last.' } },
+      { url: 'projects/Biocomposite%20Materials/Sustainable-Workspaces-by-Material-Works-Architecture-%C2%A9-Jim-Stephenson-51%20%281%29.jpg', portrait: false, caption: { label: 'Sustainable Workspaces', text: 'Bar cladding for the new Sustainable Workspaces building in London.' } },
+      { url: 'projects/Biocomposite%20Materials/Working%20the%20material.jpg',                                                           portrait: false, caption: { label: 'Working the material', text: 'Once set, the material can be machined with traditional woodworking tools.' } },
     ],
   },
   {
@@ -320,10 +494,11 @@ const PROJECTS = [
     tags: ['Systems', 'Products', 'Experiments'],
     year: '2025–',
     images: [
-      { url: 'projects/Gcode%20Exploration/1.jpg', portrait: false },
-      { url: 'projects/Gcode%20Exploration/2.jpg', portrait: false },
-      { url: 'projects/Gcode%20Exploration/3.jpg', portrait: false },
-      { url: 'projects/Gcode%20Exploration/4.jpg', portrait: false },
+      { url: 'projects/Gcode%20Exploration/1.jpg',                    portrait: false },
+      { url: 'projects/Gcode%20Exploration/2.jpg',                    portrait: false },
+      { url: 'projects/Gcode%20Exploration/3.jpg',                    portrait: false },
+      { url: 'projects/Gcode%20Exploration/4.jpg',                    portrait: false },
+      { url: 'projects/Gcode%20Exploration/PXL_20260713_162810887.mp4', video: true },
     ],
   },
   {
@@ -408,7 +583,76 @@ const PROJECTS = [
   },
 ];
 
-// Read project from URL
+// ── Lightbox ──
+let lbImages = [];
+let lbIdx    = 0;
+
+const lightbox      = document.getElementById('lightbox');
+const lightboxImg   = document.getElementById('lightboxImg');
+const lightboxVideo = document.getElementById('lightboxVideo');
+const lightboxCap   = document.getElementById('lightboxCaption');
+const lightboxCtr   = document.getElementById('lightboxCounter');
+const lightboxPrev  = document.getElementById('lightboxPrev');
+const lightboxNext  = document.getElementById('lightboxNext');
+
+function openLightbox(images, idx) {
+  lbImages = images;
+  lbIdx    = idx;
+  renderLightbox();
+  lightbox.classList.add('is-open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeLightbox() {
+  lightbox.classList.remove('is-open');
+  document.body.style.overflow = '';
+  lightboxVideo.pause();
+  lightboxVideo.src = '';
+}
+
+function renderLightbox() {
+  const img = lbImages[lbIdx];
+  const isVideo = !!img.video;
+
+  lightboxImg.style.display   = isVideo ? 'none' : '';
+  lightboxVideo.style.display = isVideo ? '' : 'none';
+
+  if (isVideo) {
+    lightboxVideo.src = img.url;
+    lightboxVideo.play();
+  } else {
+    lightboxImg.src = img.url;
+    lightboxImg.alt = img.caption || '';
+    lightboxVideo.pause();
+    lightboxVideo.src = '';
+  }
+
+  if (img.caption) {
+    const c = img.caption;
+    lightboxCap.textContent = typeof c === 'object' ? `${c.label} — ${c.text}` : c;
+    lightboxCap.style.display = '';
+  } else {
+    lightboxCap.textContent = '';
+    lightboxCap.style.display = 'none';
+  }
+  lightboxCtr.textContent = `${lbIdx + 1} / ${lbImages.length}`;
+  const multi = lbImages.length > 1;
+  lightboxPrev.style.display = multi ? '' : 'none';
+  lightboxNext.style.display = multi ? '' : 'none';
+}
+
+document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
+lightboxPrev.addEventListener('click', () => { lbIdx = (lbIdx - 1 + lbImages.length) % lbImages.length; renderLightbox(); });
+lightboxNext.addEventListener('click', () => { lbIdx = (lbIdx + 1) % lbImages.length; renderLightbox(); });
+lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLightbox(); });
+document.addEventListener('keydown', e => {
+  if (!lightbox.classList.contains('is-open')) return;
+  if (e.key === 'Escape')      closeLightbox();
+  if (e.key === 'ArrowLeft')  { lbIdx = (lbIdx - 1 + lbImages.length) % lbImages.length; renderLightbox(); }
+  if (e.key === 'ArrowRight') { lbIdx = (lbIdx + 1) % lbImages.length; renderLightbox(); }
+});
+
+// ── Load project ──
 const params  = new URLSearchParams(location.search);
 const id      = params.get('id') || '';
 const idx     = PROJECTS.findIndex(p => p.id === id);
@@ -416,44 +660,79 @@ const project = PROJECTS[idx];
 
 if (!project) { location.href = '/'; }
 
-// Set page title
 document.title = `${project.title} — Studio Verderosa`;
 
-// Build gallery
-const gallery = document.getElementById('gallery');
-project.images.forEach(img => {
-  const slide = document.createElement('div');
-  slide.className = 'gallery-slide' + (img.portrait ? ' gallery-slide--portrait' : '');
-  const el = document.createElement('img');
-  el.src = img.url;
-  el.alt = project.title;
-  el.loading = 'eager';
-  slide.appendChild(el);
-  gallery.appendChild(slide);
+// Header
+document.getElementById('projCat').textContent  = project.category;
+document.getElementById('projTitle').textContent = project.title;
+const descEl = document.getElementById('projDesc');
+const paras = project.description.split('\n\n');
+descEl.textContent = paras[0];
+let lastEl = descEl;
+paras.slice(1).forEach(para => {
+  const isLabel = para.startsWith('## ');
+  const el = document.createElement('p');
+  el.className = isLabel ? 'project-sub-label' : 'project-desc';
+  if (!isLabel) el.style.marginTop = '1rem';
+  el.textContent = isLabel ? para.slice(3) : para;
+  lastEl.insertAdjacentElement('afterend', el);
+  lastEl = el;
 });
-
-// Populate info
-document.getElementById('projCat').textContent   = project.category;
-document.getElementById('projTitle').textContent  = project.title;
-document.getElementById('projDesc').textContent   = project.description;
 
 const tagsEl = document.getElementById('projTags');
 project.tags.forEach(t => {
   const span = document.createElement('span');
-  span.className = 'proj-tag';
+  span.className   = 'proj-tag';
   span.textContent = t;
   tagsEl.appendChild(span);
 });
+if (project.year) {
+  const yearEl = document.createElement('p');
+  yearEl.className   = 'project-year';
+  yearEl.textContent = project.year;
+  tagsEl.appendChild(yearEl);
+}
 
-const yearEl = document.createElement('p');
-yearEl.className = 'project-year';
-yearEl.textContent = project.year;
-tagsEl.appendChild(yearEl);
+// Gallery
+const grid = document.getElementById('galleryGrid');
+project.images.forEach((img, i) => {
+  const item = document.createElement('div');
+  item.className = 'gallery-item';
 
-// Next project link
+  let el;
+  if (img.video) {
+    el = document.createElement('video');
+    el.src      = img.url;
+    el.autoplay = true;
+    el.muted    = true;
+    el.loop     = true;
+    el.setAttribute('playsinline', '');
+  } else {
+    el = document.createElement('img');
+    el.src     = img.url;
+    el.alt     = img.caption || project.title;
+    el.loading = i < 2 ? 'eager' : 'lazy';
+  }
+  item.appendChild(el);
+
+  if (img.caption) {
+    const cap = document.createElement('div');
+    cap.className = 'gallery-caption';
+    if (typeof img.caption === 'object') {
+      cap.innerHTML = `<span class="gc-label">${img.caption.label}</span><span class="gc-text">${img.caption.text}</span>`;
+    } else {
+      cap.textContent = img.caption;
+    }
+    item.appendChild(cap);
+  }
+
+  item.addEventListener('click', () => openLightbox(project.images, i));
+  grid.appendChild(item);
+});
+
+// Next project
 const nextProject = PROJECTS[(idx + 1) % PROJECTS.length];
-const nextEl = document.getElementById('projectNext');
-nextEl.innerHTML = `
+document.getElementById('projectNext').innerHTML = `
   <span class="project-next-label">Next project</span>
   <a href="project.html?id=${nextProject.id}" class="project-next-link">
     ${nextProject.title}
