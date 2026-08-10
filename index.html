@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Studio Verderosa — Brand Identity & Design</title>
+<title>Studio Verderosa — Industrial Design & Research</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -285,6 +285,12 @@
     margin-top: calc(100% / 6);
   }
 
+  /* Small screens: collapse the three columns into one */
+  @media (max-width: 768px) {
+    .work-grid { flex-direction: column; }
+    .work-col--stagger { margin-top: 0; }
+  }
+
   .work-item {
     cursor: pointer;
     display: block;
@@ -464,6 +470,7 @@
     background: #e0ddd8;
     aspect-ratio: 3 / 4;
     overflow: hidden;
+    border-radius: 0.375rem;
   }
 
   .about-photo {
@@ -667,28 +674,28 @@
 
     <!-- Column 3 -->
     <div class="work-col">
-      <a href="project.html?id=lighting" class="work-item">
+      <a href="project.html?id=nido" class="work-item">
         <div class="work-card">
-          <img src="projects/Lighting/1.jpg" alt="Lighting">
+          <img src="projects/Nido/1.png" alt="Nido">
           <div class="work-hover">
-            <p class="work-hover-title">Lighting</p>
-            <p class="work-hover-desc">Handmade luminaires studying material diffusion and the transformation of light through form.</p>
+            <p class="work-hover-title">Nido</p>
+            <p class="work-hover-desc">Disused river barges rewilded into floating islands — habitat, water-quality monitoring, and testbeds for river technology.</p>
             <div class="work-hover-tags">
-              <span class="work-hover-tag">Products</span>
-              <span class="work-hover-tag">Materials</span>
+              <span class="work-hover-tag">Spaces</span>
+              <span class="work-hover-tag">Systems</span>
             </div>
           </div>
         </div>
       </a>
-      <a href="project.html?id=rd-production-systems" class="work-item">
+      <a href="project.html?id=vuoto" class="work-item">
         <div class="work-card">
-          <img src="projects/R%26D%20Production%20Systems/1.jpg" alt="R&D Production Systems">
+          <img src="projects/Vuoto/1.png" alt="Vuoto">
           <div class="work-hover">
-            <p class="work-hover-title">R&amp;D Production Systems</p>
-            <p class="work-hover-desc">Custom machinery bridging lab and production scale through high-throughput physical iteration.</p>
+            <p class="work-hover-title">Vuoto</p>
+            <p class="work-hover-desc">Folding furniture for Victorian conversions — a desk and a dining table that disappear when not in use.</p>
             <div class="work-hover-tags">
-              <span class="work-hover-tag">Systems</span>
               <span class="work-hover-tag">Products</span>
+              <span class="work-hover-tag">Spaces</span>
             </div>
           </div>
         </div>
@@ -703,34 +710,28 @@
 <section class="section-clients" aria-label="Selected clients">
   <div class="marquee-wrap">
     <div class="marquee-track">
-      <span class="client-name">Anthropodome</span>
-      <span class="client-name">Bike Hanger</span>
       <span class="client-name">Biocomposite Materials</span>
       <span class="client-name">Ceramics</span>
-      <span class="client-name">Climbing Walls</span>
-      <span class="client-name">DeN</span>
       <span class="client-name">En</span>
       <span class="client-name">Gcode Exploration</span>
       <span class="client-name">Illustrations</span>
       <span class="client-name">Lighting</span>
       <span class="client-name">Mycelium</span>
-      <span class="client-name">R&amp;D Production Systems</span>
+      <span class="client-name">Nido</span>
+      <span class="client-name">Perch</span>
       <span class="client-name">Spaces</span>
-      <span class="client-name">Toci</span>
-      <span class="client-name">Anthropodome</span>
-      <span class="client-name">Bike Hanger</span>
+      <span class="client-name">Vuoto</span>
       <span class="client-name">Biocomposite Materials</span>
       <span class="client-name">Ceramics</span>
-      <span class="client-name">Climbing Walls</span>
-      <span class="client-name">DeN</span>
       <span class="client-name">En</span>
       <span class="client-name">Gcode Exploration</span>
       <span class="client-name">Illustrations</span>
       <span class="client-name">Lighting</span>
       <span class="client-name">Mycelium</span>
-      <span class="client-name">R&amp;D Production Systems</span>
+      <span class="client-name">Nido</span>
+      <span class="client-name">Perch</span>
       <span class="client-name">Spaces</span>
-      <span class="client-name">Toci</span>
+      <span class="client-name">Vuoto</span>
     </div>
   </div>
 </section>
@@ -740,7 +741,7 @@
   <div class="about-inner">
     <div class="about-header">
       <span class="section-label">About</span>
-      <span class="section-count">Milano, IT</span>
+      <span class="section-count">London, UK</span>
     </div>
     <div class="about-grid">
       <div class="about-photo-wrap">
@@ -796,21 +797,18 @@
   new IntersectionObserver(([e]) => nav.classList.toggle('nav--light', !e.isIntersecting), { threshold: 0.05 }).observe(hero);
 
   // ── Hero image crossfade ──
-  const IMAGES = [
-    'projects/Mycelium/1.avif',
-    'projects/En%20(Earthen%20Structures)/1.png',
-    'projects/Biocomposite%20Materials/Obscure.png',
-    'projects/Gcode%20Exploration/1.jpg',
-    'projects/Lighting/1.jpg',
-    'projects/R%26D%20Production%20Systems/1.jpg',
-  ];
+  // Read straight from the Selected Work cards, so the hero always shows
+  // exactly the featured projects — add or remove a card and this follows.
+  const IMAGES = Array.from(
+    document.querySelectorAll('.work-grid .work-item .work-card img')
+  ).map(img => img.getAttribute('src'));
 
   const slideA = document.getElementById('heroSlideA');
   const slideB = document.getElementById('heroSlideB');
   let imgIdx = 0;
   let useA   = true;
 
-  slideA.style.backgroundImage = `url(${IMAGES[0]})`;
+  if (IMAGES.length) slideA.style.backgroundImage = `url(${IMAGES[0]})`;
   slideA.style.opacity = '1';
   slideB.style.opacity = '0';
 
@@ -825,19 +823,21 @@
 
     setTimeout(() => {
       wordIdx = (wordIdx + 1) % WORDS.length;
-      imgIdx  = (imgIdx  + 1) % IMAGES.length;
 
       wordEl.textContent = WORDS[wordIdx];
       wordEl.classList.remove('word-exit');
       wordEl.classList.add('word-enter');
       requestAnimationFrame(() => requestAnimationFrame(() => wordEl.classList.remove('word-enter')));
 
-      const next = useA ? slideB : slideA;
-      const curr = useA ? slideA : slideB;
-      next.style.backgroundImage = `url(${IMAGES[imgIdx]})`;
-      next.style.opacity = '1';
-      curr.style.opacity = '0';
-      useA = !useA;
+      if (IMAGES.length) {
+        imgIdx = (imgIdx + 1) % IMAGES.length;
+        const next = useA ? slideB : slideA;
+        const curr = useA ? slideA : slideB;
+        next.style.backgroundImage = `url(${IMAGES[imgIdx]})`;
+        next.style.opacity = '1';
+        curr.style.opacity = '0';
+        useA = !useA;
+      }
     }, 350);
   }, 3000);
 </script>

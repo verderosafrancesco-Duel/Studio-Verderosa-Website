@@ -6,9 +6,18 @@ import fs from 'fs';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const require = createRequire(import.meta.url);
 
-// Use global puppeteer installation via createRequire (CJS entry)
-const puppeteerCjsPath = 'C:\\Users\\Francesco\\AppData\\Roaming\\npm\\node_modules\\puppeteer-mcp-claude\\node_modules\\puppeteer\\lib\\cjs\\puppeteer\\puppeteer.js';
-const puppeteer = require(puppeteerCjsPath);
+// npm can't install into this Google Drive folder, so puppeteer-core lives on local disk.
+// Falls back to a project-local install if one is ever present.
+const CANDIDATES = [
+  'puppeteer',
+  'puppeteer-core',
+  'C:/Users/verde/.claude-tools/puppeteer/node_modules/puppeteer-core',
+];
+let puppeteer;
+for (const c of CANDIDATES) {
+  try { puppeteer = require(c); break; } catch {}
+}
+if (!puppeteer) throw new Error(`Could not resolve puppeteer. Tried:\n  ${CANDIDATES.join('\n  ')}`);
 
 const CHROME = 'C:/Program Files/Google/Chrome/Application/chrome.exe';
 const SHOTS_DIR = path.join(__dirname, 'temporary screenshots');

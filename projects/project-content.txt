@@ -8,26 +8,6 @@ Featured: no  → appears only on work.html
 
 
 ─────────────────────────────────────
-Anthropodome
-─────────────────────────────────────
-Title: Anthropodome
-Year: 2019
-Tags: Materials, Spaces
-Featured: no
-Description: A temporary pavilion concept developed for Boom Festival. A timber lattice structure clad on one side with local construction waste and on the other with foraged natural materials — staging a quiet conversation between abundance and disposal. The project raised awareness of the construction waste crisis while offering an intimate, shaded space for rest and connection.
-
-
-─────────────────────────────────────
-Bike Hanger
-─────────────────────────────────────
-Title: Bike Hanger
-Year: 2022
-Tags: Products, Systems
-Featured: no
-Description: A CNC-milled wall-mounted bike hanger system, designed and fabricated in-house to accommodate the growing fleet of bikes in our office. Clean geometry, minimal footprint.
-
-
-─────────────────────────────────────
 Biocomposite Materials
 ─────────────────────────────────────
 Title: Biocomposite Materials
@@ -43,26 +23,6 @@ Ceramics
 Title: Ceramics
 Year:
 Tags: Products, Experiments
-Featured: no
-Description:
-
-
-─────────────────────────────────────
-Climbing Walls
-─────────────────────────────────────
-Title: Climbing Walls
-Year:
-Tags: Experiments
-Featured: no
-Description:
-
-
-─────────────────────────────────────
-DeN
-─────────────────────────────────────
-Title: DeN
-Year:
-Tags:
 Featured: no
 Description:
 
@@ -103,7 +63,7 @@ Lighting
 Title: Lighting
 Year: 2025–
 Tags: Products, Materials
-Featured: yes
+Featured: no
 Description: Handmade luminaires studying material diffusion and the transformation of light through form.
 
 
@@ -117,14 +77,25 @@ Featured: yes
 Description: Mycelium is a material that negotiates. Its growth creates a three-way conversation between design intent, the organism itself, and ambient environmental conditions — producing surfaces, textures, and structural properties that are genuinely one of a kind. During four years at Biohm, the production system was developed to industrial pilot scale: custom R&D machinery for standardised panel production and bespoke large-scale installations.
 
 
+
 ─────────────────────────────────────
-R&D Production Systems
+Nido
 ─────────────────────────────────────
-Title: R&D Production Systems
-Year: 2018–2022
-Tags: Systems, Products
+Title: Nido
+Year:
+Tags: Spaces, Systems
 Featured: yes
-Description: Custom machinery designed to bridge the gap between lab and production scale. Built to test and iterate manufacturing processes at high throughput — de-risking product development through rapid physical iteration rather than simulation alone.
+Description: Nido is born of an intimacy with the river: a daily commute past ex-industrial stretches, old barges sitting unused for years. Combined with a passion for rewilding, the concept became apparent. Could these old boats become floating islands — testbeds for technology, monitors of water quality, small ecosystems for the very wildlife they once replaced? Nido isn’t trying to be a standalone solution, but a network-based approach: small roosts for nature that make a meaningful impact on the river and its users, while giving fledgling ideas a place to grow and a platform to demonstrate what they could deliver at scale.
+
+
+─────────────────────────────────────
+Perch
+─────────────────────────────────────
+Title: Perch
+Year: 2022
+Tags: Products, Systems
+Featured: no
+Description: A CNC-milled wall-mounted bike hanger system, designed and fabricated in-house to accommodate the growing fleet of bikes in our office. Clean geometry, minimal footprint.
 
 
 ─────────────────────────────────────
@@ -137,11 +108,12 @@ Featured: no
 Description: From container offices and pilot production plants to full R&D complexes, Studio Verderosa supports clients through every stage of a project — pre-architecture concept development, in-house project management through construction, bespoke product design, and the coordination of stakeholder engagement throughout.
 
 
+
 ─────────────────────────────────────
-Toci
+Vuoto
 ─────────────────────────────────────
-Title: Toci
-Year:
-Tags:
-Featured: no
-Description: Toci is a floating ecosystem node — a platform for deploying habitats and environmental technologies to repair damaged ecosystems. Equal parts infrastructure and living system, it is designed to operate where conventional construction cannot.
+Title: Vuoto
+Year: 2023–2024
+Tags: Products, Spaces
+Featured: yes
+Description: Making more of a small home has a long tradition — Murphy beds, folding cabinets, wall-mounted desks. The Vuoto series continues it, bringing modern needs and a modern design language to the quirks of Victorian-era converted flats. The aim is furniture that knows when to be absent: Cela, a desk that unfolds into a full home office; Niki, a dining table that folds into an old fireplace void. Combined, they turn one room into three.

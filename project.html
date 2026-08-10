@@ -417,7 +417,7 @@
   </button>
   <div class="lightbox-inner">
     <img class="lightbox-img" id="lightboxImg" alt="">
-    <video class="lightbox-video" id="lightboxVideo" controls playsinline style="display:none"></video>
+    <video class="lightbox-video" id="lightboxVideo" controls muted playsinline style="display:none"></video>
     <p class="lightbox-caption" id="lightboxCaption"></p>
   </div>
   <button class="lightbox-arrow lightbox-arrow--next" id="lightboxNext" aria-label="Next image">
@@ -516,20 +516,6 @@ const PROJECTS = [
     ],
   },
   {
-    id: 'rd-production-systems',
-    title: 'R&D Production Systems',
-    category: 'Systems',
-    description: 'Custom machinery designed to bridge the gap between lab and production scale. Built to test and iterate manufacturing processes at high throughput — de-risking product development through rapid physical iteration rather than simulation alone.',
-    tags: ['Systems', 'Products', 'Materials'],
-    year: '2018–2022',
-    images: [
-      { url: 'projects/R%26D%20Production%20Systems/1.jpg', portrait: false },
-      { url: 'projects/R%26D%20Production%20Systems/2.jpg', portrait: false },
-      { url: 'projects/R%26D%20Production%20Systems/3.jpg', portrait: false },
-      { url: 'projects/R%26D%20Production%20Systems/4.jpg', portrait: false },
-    ],
-  },
-  {
     id: 'spaces',
     title: 'Spaces',
     category: 'Spaces',
@@ -544,16 +530,61 @@ const PROJECTS = [
     ],
   },
   {
-    id: 'bike-hanger',
-    title: 'Bike Hanger',
+    id: 'vuoto',
+    title: 'Vuoto',
+    category: 'Products',
+    description: 'Making more of a small home has a long tradition, from Murphy beds to folding cabinets and wall-mounted desks. The Vuoto series continues this tradition, merging modern needs and a modern design language to the quirks of Victorian-era converted flats.\n\nThe aim is to make furniture that knows when to be absent. Cela is a desk that unfolds into a full home office. Niki is a dining table that folds into an old fireplace void. Combined, they turn one room into three.',
+    tags: ['Products', 'Spaces'],
+    year: '2023–2024',
+    images: [
+      { url: 'projects/Vuoto/1.png', portrait: false },
+      { url: 'projects/Vuoto/2.png', portrait: false },
+    ],
+  },
+  {
+    id: 'nido',
+    title: 'Nido',
+    category: 'Spaces',
+    description: 'Nido is born of an intimacy with the river: a daily commute past ex-industrial stretches, old barges sitting unused for years. Combined with a passion for rewilding, the concept became apparent.\n\nCould these old boats become floating islands? Testbeds for technology, monitors of water quality, small ecosystems for the very wildlife they once replaced.\n\nNido isn\'t trying to be a standalone solution, but a network-based approach: small roosts for nature that make a meaningful impact on the river and its users, while giving fledgling ideas a place to grow and a platform to demonstrate what they could deliver at scale.',
+    tags: ['Spaces', 'Systems'],
+    year: '',
+    images: [
+      { url: 'projects/Nido/1.png', portrait: false },
+      { url: 'projects/Nido/2.png', portrait: false },
+      { url: 'projects/Nido/3.png', portrait: false },
+      { url: 'projects/Nido/4.png', portrait: false },
+      { url: 'projects/Nido/5.png', portrait: false },
+      { url: 'projects/Nido/6.png', portrait: false },
+      { url: 'projects/Nido/7.jpg', portrait: false },
+      { url: 'projects/Nido/8.png', portrait: false },
+    ],
+  },
+  {
+    id: 'perch',
+    title: 'Perch',
     category: 'Products',
     description: 'A CNC-milled wall-mounted bike hanger system, designed and fabricated in-house to accommodate the growing fleet of bikes in our office. Clean geometry, minimal footprint.',
     tags: ['Products', 'Systems'],
     year: '2022',
     images: [
-      { url: 'projects/Bike%20Hanger/1.jpg', portrait: false },
-      { url: 'projects/Bike%20Hanger/2.jpg', portrait: false },
-      { url: 'projects/Bike%20Hanger/3.jpg', portrait: false },
+      { url: 'projects/Perch/1.jpg', portrait: true  },
+      { url: 'projects/Perch/2.jpg', portrait: false },
+      { url: 'projects/Perch/3.jpg', portrait: false },
+      { url: 'projects/Perch/4.png', portrait: false },
+      { url: 'projects/Perch/5.mp4', video: true     },
+    ],
+  },
+  {
+    id: 'ceramics',
+    title: 'Ceramics',
+    category: 'Products',
+    description: '',
+    tags: ['Products', 'Experiments'],
+    year: '',
+    images: [
+      { url: 'projects/Ceramics/1.jpg', portrait: true },
+      { url: 'projects/Ceramics/2.jpg', portrait: true },
+      { url: 'projects/Ceramics/3.jpg', portrait: true },
     ],
   },
   {
@@ -568,17 +599,6 @@ const PROJECTS = [
       { url: 'projects/Illustrations/2.png', portrait: false },
       { url: 'projects/Illustrations/3.png', portrait: false },
       { url: 'projects/Illustrations/4.jpg', portrait: true  },
-    ],
-  },
-  {
-    id: 'climbing-walls',
-    title: 'Climbing Walls',
-    category: 'Experiments',
-    description: 'Custom climbing wall design and fabrication — from competition volumes to bespoke permanent installations. Each project negotiates the geometry of movement within available space, using CNC-milled plywood and custom hardware.',
-    tags: ['Experiments', 'Spaces'],
-    year: '',
-    images: [
-      { url: 'projects/Climbing%20Walls/1.jpg', portrait: false },
     ],
   },
 ];
@@ -619,7 +639,8 @@ function renderLightbox() {
 
   if (isVideo) {
     lightboxVideo.src = img.url;
-    lightboxVideo.play();
+    lightboxVideo.muted = true;          // silent everywhere, and lets autoplay succeed
+    lightboxVideo.play().catch(() => {});
   } else {
     lightboxImg.src = img.url;
     lightboxImg.alt = img.caption || '';
@@ -706,6 +727,7 @@ project.images.forEach((img, i) => {
     el.autoplay = true;
     el.muted    = true;
     el.loop     = true;
+    el.setAttribute('muted', '');       // attribute too — iOS needs it for muted autoplay
     el.setAttribute('playsinline', '');
   } else {
     el = document.createElement('img');
